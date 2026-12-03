@@ -1,0 +1,8 @@
+{
+  "titulo": "Título del proyecto",
+  "grupo": "Grupo 0",
+  "resumen": "Resumen de 2-3 líneas: qué problema atacaron, qué algoritmo(s) usaron y qué encontraron.",
+  "repo": "https://github.com/usuario/repo-del-proyecto",
+  "autores": ["Nombre Apellido", "Nombre Apellido"],
+  "anio": 2026
+}

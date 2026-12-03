@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReLUBA · Introducción al Aprendizaje por Refuerzo · UBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">ReLUBA · UBA · 2026</p>
+    <h1>Introducción teórico-práctica al Aprendizaje por Refuerzo</h1>
+    <p class="subtitle">Materia optativa, Ciencias de Datos, Universidad de Buenos Aires — 2026 · Prof. Matías Bilkis</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/ReLUBA-26/RL-UBA-2026">Material</a>
+      <a class="btn btn-ghost" href="#proyectos">Proyectos</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="proyectos" class="proyectos">
+    <div class="section-head">
+      <h2>Proyectos finales</h2>
+      <p>Trabajos de los grupos de la cursada. Subido y mantenido por cada grupo —
+        ver <a href="https://github.com/ReLUBA-26/RL-UBA-2026/tree/main/proyectos">cómo subir el tuyo</a>.</p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>Todavía no hay proyectos subidos. Sé el primer grupo en agregar el suyo.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>ReLUBA-26 · <a href="https://github.com/ReLUBA-26">github.com/ReLUBA-26</a></p>
+</footer>
+
+<template id="card-template">
+  <article class="card">
+    <p class="card-grupo"></p>
+    <h3 class="card-titulo"></h3>
+    <p class="card-resumen"></p>
+    <div class="card-footer">
+      <span class="card-autores"></span>
+      <a class="card-link" target="_blank" rel="noopener">Ver repo →</a>
+    </div>
+  </article>
+</template>
+
+<script>
+fetch('assets/proyectos.json')
+  .then(r => r.ok ? r.json() : [])
+  .catch(() => [])
+  .then(proyectos => {
+    const grid = document.getElementById('grid');
+    const tpl = document.getElementById('card-template');
+    if (!proyectos.length) {
+      document.getElementById('empty').hidden = false;
+      return;
+    }
+    for (const p of proyectos) {
+      const node = tpl.content.cloneNode(true);
+      node.querySelector('.card-grupo').textContent = p.grupo || '';
+      node.querySelector('.card-titulo').textContent = p.titulo || '';
+      node.querySelector('.card-resumen').textContent = p.resumen || '';
+      node.querySelector('.card-autores').textContent = (p.autores || []).join(', ');
+      const link = node.querySelector('.card-link');
+      if (p.repo) { link.href = p.repo; } else { link.remove(); }
+      grid.appendChild(node);
+    }
+  });
+</script>
+
+</body>
+</html>
