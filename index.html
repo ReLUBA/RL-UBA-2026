@@ -4,75 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReLUBA · Introducción al Aprendizaje por Refuerzo · UBA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<style type="text/css">
+body { font-family: Verdana, Helvetica, Arial, sans-serif; font-size: 13px; color: #000; background: #fff; margin: 20px 24px; }
+h1 { font-size: 20px; margin-bottom: 4px; }
+h2 { font-size: 15px; margin-top: 28px; margin-bottom: 6px; }
+hr { border: none; border-top: 1px solid #999; margin: 20px 0; }
+li { margin-bottom: 10px; }
+</style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="kicker">ReLUBA · UBA · 2026</p>
-    <h1>Introducción teórico-práctica al Aprendizaje por Refuerzo</h1>
-    <p class="subtitle">Materia optativa, Ciencias de Datos, Universidad de Buenos Aires — 2026 · Prof. Matías Bilkis</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/ReLUBA-26/RL-UBA-2026">Material</a>
-      <a class="btn btn-ghost" href="#proyectos">Proyectos</a>
-    </div>
-  </div>
-</header>
+<h1>Introducción teórico-práctica al Aprendizaje por Refuerzo</h1>
+Materia optativa, Ciencias de Datos, Universidad de Buenos Aires, 2026.<br>
+Prof. Matías Bilkis.
 
-<main class="wrap">
+<hr>
 
-  <section id="proyectos" class="proyectos">
-    <div class="section-head">
-      <h2>Proyectos finales</h2>
-      <p>Trabajos de los grupos de la cursada. Subido y mantenido por cada grupo —
-        ver <a href="https://github.com/ReLUBA-26/RL-UBA-2026/tree/main/proyectos">cómo subir el tuyo</a>.</p>
-    </div>
-    <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>Todavía no hay proyectos subidos. Sé el primer grupo en agregar el suyo.</p>
-  </section>
+<h2>Material</h2>
+El material de las 16 clases (guías, slides, código) está en
+<a href="https://github.com/ReLUBA-26/RL-UBA-2026">github.com/ReLUBA-26/RL-UBA-2026</a>.
 
-</main>
+<h2 id="proyectos">Proyectos finales</h2>
+Trabajos de los grupos de la cursada, subidos y mantenidos por cada grupo.
+Ver <a href="https://github.com/ReLUBA-26/RL-UBA-2026/tree/main/proyectos">cómo subir el tuyo</a>.
+<p id="empty">Todavía no hay proyectos subidos. Sé el primer grupo en agregar el suyo.</p>
+<ul id="lista"></ul>
 
-<footer class="wrap">
-  <p>ReLUBA-26 · <a href="https://github.com/ReLUBA-26">github.com/ReLUBA-26</a></p>
-</footer>
+<hr>
 
-<template id="card-template">
-  <article class="card">
-    <p class="card-grupo"></p>
-    <h3 class="card-titulo"></h3>
-    <p class="card-resumen"></p>
-    <div class="card-footer">
-      <span class="card-autores"></span>
-      <a class="card-link" target="_blank" rel="noopener">Ver repo →</a>
-    </div>
-  </article>
-</template>
+ReLUBA-26 · <a href="https://github.com/ReLUBA-26">github.com/ReLUBA-26</a>
 
 <script>
 fetch('assets/proyectos.json')
   .then(r => r.ok ? r.json() : [])
   .catch(() => [])
   .then(proyectos => {
-    const grid = document.getElementById('grid');
-    const tpl = document.getElementById('card-template');
-    if (!proyectos.length) {
-      document.getElementById('empty').hidden = false;
-      return;
-    }
+    if (!proyectos.length) return;
+    document.getElementById('empty').remove();
+    const lista = document.getElementById('lista');
     for (const p of proyectos) {
-      const node = tpl.content.cloneNode(true);
-      node.querySelector('.card-grupo').textContent = p.grupo || '';
-      node.querySelector('.card-titulo').textContent = p.titulo || '';
-      node.querySelector('.card-resumen').textContent = p.resumen || '';
-      node.querySelector('.card-autores').textContent = (p.autores || []).join(', ');
-      const link = node.querySelector('.card-link');
-      if (p.repo) { link.href = p.repo; } else { link.remove(); }
-      grid.appendChild(node);
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = p.titulo || '';
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(p.grupo ? ` (${p.grupo})` : ''));
+      li.appendChild(document.createElement('br'));
+      li.appendChild(document.createTextNode(p.resumen || ''));
+      li.appendChild(document.createElement('br'));
+      li.appendChild(document.createTextNode((p.autores || []).join(', ')));
+      if (p.repo) {
+        li.appendChild(document.createTextNode(' — '));
+        const a = document.createElement('a');
+        a.href = p.repo;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'repo';
+        li.appendChild(a);
+      }
+      lista.appendChild(li);
     }
   });
 </script>
