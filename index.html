@@ -16,7 +16,7 @@ li { margin-bottom: 10px; }
 .proyecto { margin-bottom: 14px; }
 .proyecto .titulo { font-weight: bold; }
 .proyecto .codigo { color: #333; }
-#proyectos-finales > summary { font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 28px; }
+#proyectos-finales > summary, #instrucciones-repo > summary { font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 28px; }
 </style>
 </head>
 <body>
@@ -193,6 +193,34 @@ fetch('assets/proyectos.json').then(r => r.json()).then(proyectos => {
   });
 }).catch(() => {});
 </script>
+
+<details id="instrucciones-repo">
+<summary>Instrucciones para vincular el repo de cada proyecto</summary>
+
+<p>
+Si querés que el link a tu repo aparezca al lado del resumen de tu proyecto en esta página, abrí un Pull Request:
+</p>
+<ol>
+<li>Forkeá <a href="https://github.com/reluba/RL-UBA-2026">github.com/reluba/RL-UBA-2026</a> (o pedí acceso para crear una rama si ya lo tenés).</li>
+<li>Creá una carpeta <code>proyectos/&lt;nombre-de-tu-grupo&gt;/</code> (ej. <code>proyectos/grupo-7-pacman/</code>).</li>
+<li>Adentro, un archivo <code>meta.json</code> con este formato (mirá <a href="https://github.com/reluba/RL-UBA-2026/blob/main/proyectos/_ejemplo/meta.json">el ejemplo</a>):
+<pre>{
+  "titulo": "Título del proyecto",
+  "grupo": "7",
+  "resumen": "2-3 líneas: problema, algoritmo(s), resultado principal.",
+  "repo": "https://github.com/usuario/repo-del-proyecto",
+  "autores": ["Nombre Apellido", "Nombre Apellido"],
+  "anio": 2026
+}</pre>
+<code>"grupo"</code> tiene que ser el número (o letra) que tuvo tu grupo en el cronograma de las presentaciones finales, tal cual (ej. <code>"7"</code>, <code>"X"</code>), sin la palabra "Grupo".
+</li>
+<li>Abrí el Pull Request a <code>main</code>. Cuando se mergea, el link a tu repo aparece solo al lado de tu proyecto.</li>
+</ol>
+<p>
+No subas datos personales (mail, legajo) ni nada que no quieras público — el repo es público.
+</p>
+
+</details>
 
 <hr>
 
