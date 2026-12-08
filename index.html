@@ -15,6 +15,7 @@ li { margin-bottom: 10px; }
 .clase .links { color: #333; }
 .proyecto { margin-bottom: 14px; }
 .proyecto .titulo { font-weight: bold; }
+.proyecto .codigo { color: #333; }
 #proyectos-finales > summary { font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 28px; }
 </style>
 </head>
@@ -114,52 +115,52 @@ El material de las clases (guías, slides, código) está en
 <details id="proyectos-finales">
 <summary>Proyectos Finales 2026</summary>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="0">
 <span class="titulo">Entrenando pacman usando aprendizaje por refuerzo</span> — Agustín Wencelblat, Juan Pablo Tarela, Tomás Rodríguez Nadin, Diego Ortiz, Tomás Villafañe, Lucas Damiani, Iñaki Frutos
 <br>Entrenamos agentes de aprendizaje por refuerzo en Pacman y estudiamos qué decisiones de diseño importan: la recompensa, el tamaño del mapa, la observación y el número de fantasmas. Comparando DQN y PPO, vimos que entrenar con fantasmas variados mejora la robustez a costa de rendimiento contra el fantasma original, y que lo aprendido casi no se transfiere a un fantasma nunca visto.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="7">
 <span class="titulo">DQN vs PPO: acciones discretas, acciones continuas y políticas estocásticas</span> — Delfina Solís, Daniel Piamonte, Elias Nuñez
 <br>Comparamos dos familias de algoritmos de aprendizaje por refuerzo: DQN y PPO. Implementamos DQN en PyTorch a partir de sus componentes (red Q, replay buffer, red target y exploración ε-greedy) y PPO con ventajas estimadas por GAE y ratio recortado, y los evaluamos en tres problemas elegidos para separar sus diferencias. En Acrobot-v1, con acciones discretas, ambos resuelven la tarea; PPO lo hace en menos pasos, en buena parte por su forma de explorar. En BipedalWalker-v3, con acciones continuas, DQN debe discretizar los torques: con 16 acciones logra caminar, pero con 81 o 625 no aprende con el mismo presupuesto, mientras PPO mejora sin discretizar. En el pasillo corto de Sutton y Barto, donde la mejor política es estocástica, el argmax de DQN queda atrapado y PPO se acerca al óptimo. La elección entre ambos depende del tipo de acciones y de la política que se busca.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="11">
 <span class="titulo">Cómo aprender a jugar al Geometry Dash sin jugarlo</span> — Franco Vanotti, Julian Rugo, Ignacio Lucas Rodriguez, Santiago Zegers Briancon, Ezequiel Ilán Bacher, Tomas Hoch
 <br>Estudiamos si un agente de aprendizaje por refuerzo puede aprender a superar niveles de Geometry Dash sin que le programemos cómo jugar. Desarrollamos un entorno propio en Gymnasium, con física determinista, donde el agente decide en cada instante si salta. Construimos un oráculo que calcula la solución con menos saltos y medimos la dificultad de 23 niveles. Comparamos PPO y QR-DQN, tres formas de observar el juego (variables numéricas, grilla con CNN y una combinación de ambas), penalizaciones por saltar y entrenamiento progresivo en varios niveles. Evaluamos desde distintas posiciones de largada y en niveles no vistos. Con el mejor modelo, ambos algoritmos superaron el nivel de referencia desde las diez largadas, aunque con cerca del doble de los saltos necesarios. En PPO, la observación combinada fue la que antes lo logró. Al entrenar en 20 niveles, el agente superó dos de tres niveles nunca vistos. La dificultad medida se relacionó con el tiempo hasta la primera victoria, pero no permitió asegurar el éxito final. Los resultados muestran una generalización parcial, con pocas seeds y alta variabilidad.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="12">
 <span class="titulo">RLHF: Reinforcement Learning from Human Feedback</span> — Sebastian Andrés, Catherine Sophie Louys Sanso, Federico Leonardis Ayala, Manuel Romero
 <br>Hoy en esta presentación introducimos el método de RL con Human Feedback. Discutimos a qué llamamos post training, y cómo definir una función de reward que incluya la opinión humana, para luego entrenar una LLM con PPO. Presentamos el caso de ejemplo de una LLM hablando como Borges (RLHF) e incluimos otra LLM entrenada para resumir películas como TeLoResumoAsiNomas (utilizando LLM-as-a-Judge).
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="16">
 <span class="titulo">Breakout: DQN vs. PPO / Pastoreo: boids con DQN</span> — Jessica Singer, Tobias Bersia, Gonzalo Heredia, Javier Krick
 <br>Implementación de DQN y PPO para entrenar un jugador de Breakout utilizando el entorno de MinAtar. Utilización de una red DQN para entrenar un agente que pueda llevar un conjunto de ovejas en una simulación de boids. Hablaremos sobre las decisiones que tomamos para construir un par de reward function, cuales fueron los problemas que surgieron y cómo llegamos a resolverlos para que el agente tenga un comportamiento similar al algoritmo de Strömbom.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="17">
 <span class="titulo">Robustez de PPO en CarRacing ante un cambio de distribución</span> — Gonzalo Tomas Dajek
 <br>Estudiamos cuánto se degrada un agente PPO en CarRacing-v3 cuando cambia la distribución de pistas. Entrenamos en una distribución fuente (pistas anchas) y evaluamos en una destino (pistas angostas), y comparamos cuatro estrategias: transferencia directa, entrenamiento desde cero, fine-tune y mezcla de las dos distribuciones. Además, exploramos cómo cambia la transferencia a lo largo de un espacio de distribuciones definido por el ancho y el giro máximo de la pista.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="18">
 <span class="titulo">Q-Learning histerético: aprendizaje por refuerzo descentralizado en equipos multiagente cooperativos</span> — Joaquín Eliseo Muñoz, Santiago Orfanos, Agustín Rojas, Virginia Bordone, Matías Mesch
 <br>Los sistemas multiagente (MAS) son un campo de estudio de creciente interés en una variedad de dominios, como la robótica o los controles distribuidos. El trabajo se centra en el aprendizaje por refuerzo (RL) descentralizado en MAS cooperativos, donde un equipo de robots con aprendizaje independiente (IL) intenta coordinar su comportamiento individual para alcanzar un comportamiento conjunto coherente, asumiendo que cada robot no tiene información sobre las acciones de sus compañeros de equipo. Presentamos una investigación de los algoritmos existentes para el aprendizaje de la coordinación en MAS cooperativos y una extensión de Q-Learning para IL, Hysteretic Q-Learning, que no requiere comunicación adicional entre los robots. Sus ventajas se comparan con otros métodos en juegos bimatriciales, una tarea colaborativa de equilibrio de una pelota y el dominio de persecución.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="19">
 <span class="titulo">Balanceo de Acrobot: equilibrio inestable con DQN y PPO</span> — Francisco Rio, Belén Metzler, Fidel Urrutia, Ernesto Mercado, Candelaria Sturm
 <br>Este trabajo aborda una variante del clásico Acrobot en la que el objetivo no es alcanzar una altura umbral y terminar el episodio, sino mantener el doble péndulo en la posición de equilibrio inestable (punta hacia arriba). Se discretizan torques con resolución más fina cerca de cero, se redefine la recompensa de forma convexa dependiente de la altura de la punta y se añaden bonos de balanceo cuando la velocidad es baja cerca de la vertical. El episodio solo termina por límite de tiempo, de modo que el agente debe aprender a estabilizarse. Se entrenan dos familias de algoritmos: DQN (off-policy, con replay buffer, red objetivo de soft update y exploración ε-greedy) y PPO (on-policy, actor-crítico, GAE, clipping del ratio de probabilidad y annealing de entropía).
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="X">
 <span class="titulo">Desarrollo de agentes para los juegos Car Racing y Pokémon Yellow (Game Boy Color) mediante Reinforcement Learning</span> — Fernando Nicolás Frassia
-<br>TBD
+<br>Desarrollo de un agente DQN para Car Racing (Gymnasium) y un agente PPO para Pokémon Yellow en Game Boy Color, explorando cómo cada algoritmo se adapta a un entorno con control continuo/gráfico y a uno con estado más estructurado de un juego de consola retro.
 </p>
 
-<p class="proyecto">
+<p class="proyecto" data-grupo="lai-robbins">
 <span class="titulo">La cota de Lai-Robbins</span> — Lucas Martin Grasso Ramos
 <br>Se explicará los problemas de bandidos, y la cota de Lai-Robbins basándose en el paper "Explore First, Exploit Next: The True Shape of Regret in Bandit Problems" de Garivier, Ménard y Stoltz (2019, Section 2; arXiv:1602.07182). Luego se relaciona con el algoritmo UCB y Thompson Sampling.
 </p>
@@ -167,15 +168,31 @@ El material de las clases (guías, slides, código) está en
 <details>
 <summary><b>Implementaciones de DQN y PPO</b></summary>
 <ul>
-<li>DQN y PPO (Acrobot-v1, Asterix y un dron simulado en PyBullet) — Noelia Falczuk, Julián Ignacio Clement, Magali Khichfe, Gonzalo Spina</li>
-<li>DQN y PPO en MountainCar-v0 (y DQN en MinAtar Freeway) — Natalí Biasoni, Martina Perez, Santiago Rocca</li>
-<li>Implementación de Acrobot con DQN y PPO — Santiago Ordoñez, Juan Quintero, Joy Yamila Shih, Augusto Antao, Martin Comellas</li>
-<li>DQN desde MountainCar hasta MinAtar Freeway — Agustín Calo, Rocco Gasparini, María Delfina Kiss, Paz Lavenia, Silvano Picard, Ingrid Von Foerster</li>
-<li>DQN y PPO — Juan Ignacio Catania, Juan Pablo Degrossi</li>
+<li data-grupo="1">DQN y PPO (Acrobot-v1, Asterix y un dron simulado en PyBullet) — Noelia Falczuk, Julián Ignacio Clement, Magali Khichfe, Gonzalo Spina</li>
+<li data-grupo="2">DQN y PPO en MountainCar-v0 (y DQN en MinAtar Freeway) — Natalí Biasoni, Martina Perez, Santiago Rocca</li>
+<li data-grupo="3">Implementación de Acrobot con DQN y PPO — Santiago Ordoñez, Juan Quintero, Joy Yamila Shih, Augusto Antao, Martin Comellas</li>
+<li data-grupo="14">DQN desde MountainCar hasta MinAtar Freeway — Agustín Calo, Rocco Gasparini, María Delfina Kiss, Paz Lavenia, Silvano Picard, Ingrid Von Foerster</li>
+<li data-grupo="15">DQN y PPO — Juan Ignacio Catania, Juan Pablo Degrossi</li>
 </ul>
 </details>
 
 </details>
+
+<script>
+fetch('assets/proyectos.json').then(r => r.json()).then(proyectos => {
+  const porGrupo = {};
+  proyectos.forEach(p => { if (p.grupo) porGrupo[String(p.grupo).trim()] = p; });
+  document.querySelectorAll('[data-grupo]').forEach(el => {
+    const p = porGrupo[el.getAttribute('data-grupo')];
+    if (p && p.repo) {
+      const a = document.createElement('a');
+      a.href = p.repo; a.textContent = 'Código'; a.className = 'codigo';
+      el.appendChild(document.createTextNode(' · '));
+      el.appendChild(a);
+    }
+  });
+}).catch(() => {});
+</script>
 
 <hr>
 

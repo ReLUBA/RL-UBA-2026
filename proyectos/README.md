@@ -9,7 +9,7 @@ Cada grupo sube su propio proyecto final acá, con un Pull Request.
 ```json
 {
   "titulo": "Título del proyecto",
-  "grupo": "Grupo 7",
+  "grupo": "7",
   "resumen": "2-3 líneas: problema, algoritmo(s), resultado principal.",
   "repo": "https://github.com/usuario/repo-del-proyecto",
   "autores": ["Nombre Apellido", "Nombre Apellido"],
@@ -17,6 +17,8 @@ Cada grupo sube su propio proyecto final acá, con un Pull Request.
 }
 ```
 
-4. Abrí un Pull Request a `main`. Cuando se mergea, el proyecto aparece solo en la landing (`/proyectos`).
+`"grupo"` tiene que ser el número (o letra) de grupo que te asignamos en el cronograma de las presentaciones finales, tal cual (ej. `"7"`, `"X"`), sin la palabra "Grupo". Es la clave que usamos para mostrar el link a tu repo al lado del resumen que ya está publicado.
+
+4. Abrí un Pull Request a `main`. Cuando se mergea, el link a tu repo aparece solo al lado de tu proyecto en la página principal.
 
 No subas datos personales (mail, legajo) ni nada que no quieras público — este repo es público.
