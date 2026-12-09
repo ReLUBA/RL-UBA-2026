@@ -16,7 +16,7 @@ li { margin-bottom: 10px; }
 .proyecto { margin-bottom: 14px; }
 .proyecto .titulo { font-weight: bold; }
 .proyecto .codigo { color: #333; }
-#proyectos-finales > summary, #instrucciones-repo > summary { font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 28px; }
+#clases > summary, #proyectos-finales > summary { font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 28px; }
 </style>
 </head>
 <body>
@@ -25,13 +25,14 @@ li { margin-bottom: 10px; }
 Materia optativa, Ciencias de Datos, Universidad de Buenos Aires, 2026.<br>
 Prof. Matías Bilkis.
 
+<p>
+Primera edición del curso, dictado en el Departamento de Computación de la Universidad de Buenos Aires entre agosto y diciembre de 2026. Partimos de los conceptos fundamentales del aprendizaje por refuerzo y llegamos a implementar algoritmos básicos de deep RL, como DQN y PPO. En paralelo, los estudiantes desarrollaron proyectos finales en grupo, sobre temas como RLHF, RL multiagente, cotas de regret y problemas más aplicados (lista no exhaustiva abajo).
+</p>
+
 <hr>
 
-<h2>Material</h2>
-El material de las clases (guías, slides, código) está en
-<a href="https://github.com/reluba/RL-UBA-2026">github.com/reluba/RL-UBA-2026</a>.
-
-<h2 id="clases">Clases</h2>
+<details id="clases">
+<summary>Clases</summary>
 
 <p class="clase">
 <span class="titulo">Clase 1 || Introducción</span><br>
@@ -112,6 +113,8 @@ El material de las clases (guías, slides, código) está en
 </span>
 </p>
 
+</details>
+
 <details id="proyectos-finales">
 <summary>Proyectos Finales 2026</summary>
 
@@ -165,16 +168,29 @@ El material de las clases (guías, slides, código) está en
 <br>Se explicará los problemas de bandidos, y la cota de Lai-Robbins basándose en el paper "Explore First, Exploit Next: The True Shape of Regret in Bandit Problems" de Garivier, Ménard y Stoltz (2019, Section 2; arXiv:1602.07182). Luego se relaciona con el algoritmo UCB y Thompson Sampling.
 </p>
 
-<details>
-<summary><b>Implementaciones de DQN y PPO</b></summary>
-<ul>
-<li data-grupo="1">DQN y PPO (Acrobot-v1, Asterix y un dron simulado en PyBullet) — Noelia Falczuk, Julián Ignacio Clement, Magali Khichfe, Gonzalo Spina</li>
-<li data-grupo="2">DQN y PPO en MountainCar-v0 (y DQN en MinAtar Freeway) — Natalí Biasoni, Martina Perez, Santiago Rocca</li>
-<li data-grupo="3">Implementación de Acrobot con DQN y PPO — Santiago Ordoñez, Juan Quintero, Joy Yamila Shih, Augusto Antao, Martin Comellas</li>
-<li data-grupo="14">DQN desde MountainCar hasta MinAtar Freeway — Agustín Calo, Rocco Gasparini, María Delfina Kiss, Paz Lavenia, Silvano Picard, Ingrid Von Foerster</li>
-<li data-grupo="15">DQN y PPO — Juan Ignacio Catania, Juan Pablo Degrossi</li>
-</ul>
-</details>
+<p class="proyecto" data-grupo="1">
+<span class="titulo">DQN y PPO</span> — Noelia Falczuk, Julián Ignacio Clement, Magali Khichfe, Gonzalo Spina
+<br>En este trabajo implementamos desde cero dos algoritmos de aprendizaje por refuerzo profundo: Deep Q-Network (DQN) y Proximal Policy Optimization (PPO). Los aplicamos al entorno Acrobot-v1 de Gymnasium y los extendimos a Asterix (MinAtar) y al control de un dron simulado en PyBullet (HoverAviary). En Acrobot, los dos métodos usan la misma entrada ampliada de 6 a 10 variables: a las 6 originales se suman la posición y la velocidad de la punta del péndulo, calculadas a partir del estado. Para DQN usamos replay buffer, red objetivo, exploración ε-greedy y el target de Double DQN. Para PPO implementamos un actor-crítico con ventajas estimadas por GAE. En Asterix usamos una red convolucional y una penalización por morir que se aplica solo durante el entrenamiento.
+</p>
+
+<p class="proyecto" data-grupo="2">
+<span class="titulo">DQN y PPO en MountainCar-v0</span> — Natalí Biasoni, Martina Perez, Santiago Rocca
+<br>Implementamos DQN y PPO sobre MountainCar-v0 a partir de CleanRL y adaptamos el código para Google Colab con Python 3.13. Analizamos los componentes principales de ambos algoritmos y evaluamos el comportamiento aprendido. Luego aplicamos DQN a MinAtar Freeway, un entorno con una representación espacial más rica.
+</p>
+
+<p class="proyecto" data-grupo="3">
+<span class="titulo">Implementación de Acrobot con DQN y PPO</span> — Santiago Ordoñez, Juan Quintero, Joy Yamila Shih, Augusto Antao, Martin Comellas
+<br>Implementamos DQN y PPO para resolver Acrobot-v1: un péndulo doble con un único motor en la articulación del medio, que tiene que balancearse hasta levantar la punta por encima de una línea. En DQN entrenamos con ε-greedy, replay buffer y red objetivo durante 100.000 pasos. Medimos qué pasa al sacar algunas piezas y al cambiar hiperparámetros. En PPO implementamos un actor-crítico con GAE, clip y bono de entropía, y lo entrenamos con 50 semillas: 47 aprenden y 3 quedan en −500, porque su política se vuelve determinista antes de encontrar la meta. La normalización de ventajas y el bono de entropía pesaron más que el clip. Cuando aprenden, los dos algoritmos llegan a la meta en unos 85 pasos, y sus tasas de falla no se distinguen. Las referencias de Stable-Baselines3 obtienen entre 10 y 13 puntos más de retorno.
+</p>
+
+<p class="proyecto" data-grupo="14">
+<span class="titulo">DQN desde MountainCar hasta MinAtar Freeway</span> — Agustín Calo, Rocco Gasparini, María Delfina Kiss, Paz Lavenia, Silvano Picard, Ingrid Von Foerster
+<br>Implementamos desde cero, en Python y PyTorch, el algoritmo Deep Q-Network (DQN) y lo evaluamos en dos entornos con dinámicas muy distintas. El primero es MountainCar-v0, el entorno obligatorio de nuestro grupo: el agente observa la posición y la velocidad de un auto que, para llegar a la meta, debe aprender a tomar impulso, y recibe −1 por cada paso. El segundo, como ampliación, es Freeway de MinAtar: un pollo debe cruzar una autopista observando una grilla de 10×10 con 7 canales, y gana +1 por cada cruce. Usamos una red densa para MountainCar y una red convolucional para Freeway, ambas entrenadas desde cero y sin modificar las recompensas. Implementamos los dos estabilizadores de DQN, la memoria de replay y la red objetivo, y distinguimos el final real de un episodio de su corte por límite de tiempo. Cada configuración se entrenó con 3 semillas y se evaluó en episodios de test separados de los de validación. En MountainCar el agente llega a la meta en el 100% de los episodios de test, con un retorno de −103 frente a −200 de una política aleatoria. En Freeway logra 41 cruces por episodio frente a 0.4. Además hicimos ablaciones: sin replay el agente termina olvidando lo aprendido, y sin red objetivo aprende de forma más inestable.
+</p>
+
+<p class="proyecto" data-grupo="15">
+<span class="titulo">DQN y PPO</span> — Juan Ignacio Catania, Juan Pablo Degrossi
+</p>
 
 </details>
 
@@ -193,35 +209,6 @@ fetch('assets/proyectos.json').then(r => r.json()).then(proyectos => {
   });
 }).catch(() => {});
 </script>
-
-<details id="instrucciones-repo">
-<summary>Instrucciones para vincular el repo de cada proyecto</summary>
-
-<p>
-Si querés que el link a tu repo aparezca al lado del resumen de tu proyecto en esta página, abrí un Pull Request:
-</p>
-<ol>
-<li>Forkeá <a href="https://github.com/reluba/RL-UBA-2026">github.com/reluba/RL-UBA-2026</a> (o pedí acceso para crear una rama si ya lo tenés).</li>
-<li>Creá una carpeta <code>proyectos/&lt;nombre-de-tu-grupo&gt;/</code> (ej. <code>proyectos/grupo-7-pacman/</code>).</li>
-<li>Adentro, un archivo <code>meta.json</code> con este formato (mirá <a href="https://github.com/reluba/RL-UBA-2026/blob/main/proyectos/_ejemplo/meta.json">el ejemplo</a>):
-<pre>{
-  "titulo": "Título del proyecto",
-  "grupo": "7",
-  "resumen": "2-3 líneas: problema, algoritmo(s), resultado principal.",
-  "repo": "https://github.com/usuario/repo-del-proyecto",
-  "autores": ["Nombre Apellido", "Nombre Apellido"],
-  "anio": 2026
-}</pre>
-<code>"grupo"</code> tiene que ser el número (o letra) que tuvo tu grupo en el cronograma de las presentaciones finales, tal cual (ej. <code>"7"</code>, <code>"X"</code>), sin la palabra "Grupo".
-</li>
-<li>Abrí el Pull Request a <code>main</code>. Cuando se mergea, el link a tu repo aparece solo al lado de tu proyecto.</li>
-</ol>
-<p>
-No subas datos personales (mail, legajo) ni nada que no quieras público — el repo es público.
-</p>
-
-</details>
-
 <hr>
 
 ReLUBA · <a href="https://github.com/reluba">github.com/reluba</a>
