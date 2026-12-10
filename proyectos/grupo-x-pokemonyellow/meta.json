@@ -1,0 +1,8 @@
+{
+  "titulo": "Agente implementado con PPO que juega al Pokemon Yellow de Game Boy",
+  "grupo": "X",
+  "resumen": "Agente entrenado con PPO que juega a Pokémon Yellow  de 1996 para Game Boy Color, mirando los píxeles de la pantalla del juego, sobre un entorno propio construido sobre el emulador stable-retro. La recompensa combina la exploración de casillas y mapas nuevos con la experiencia ganada en combate. El agente explora Pueblo Paleta, la Ruta 1, Ciudad Verde y gana combates.",
+  "repo": "https://github.com/ferfrassia/pokemonyellowrl",
+  "autores": ["Fernando N. Frassia"],
+  "anio": 2026
+}
