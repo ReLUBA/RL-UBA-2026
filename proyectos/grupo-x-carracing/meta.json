@@ -1,0 +1,8 @@
+{
+  "titulo": "Agente implementado con DQN que juega Car Racing de Gymnasium",
+  "grupo": "X",
+  "resumen": "Agente entrenado con DQN que aprende a conducir en CarRacing de Gymnasium directamente mirando los píxeles de la pantalla del juego. El entorno ofrece una recompensa densa por avanzar en la pista, y el agente supera de forma consistente los 800 puntos a lo largo de distintos episodios.",
+  "repo": "https://github.com/ferfrassia/carracing",
+  "autores": ["Fernando N. Frassia"],
+  "anio": 2026
+}
