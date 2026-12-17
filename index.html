@@ -205,15 +205,18 @@ Como cierre, los estudiantes trabajaron en proyectos en grupo. Algunos implement
 <script>
 fetch('assets/proyectos.json').then(r => r.json()).then(proyectos => {
   const porGrupo = {};
-  proyectos.forEach(p => { if (p.grupo) porGrupo[String(p.grupo).trim()] = p; });
+  proyectos.forEach(p => {
+    if (p.grupo && p.repo) (porGrupo[String(p.grupo).trim()] ||= []).push(p);
+  });
   document.querySelectorAll('[data-grupo]').forEach(el => {
-    const p = porGrupo[el.getAttribute('data-grupo')];
-    if (p && p.repo) {
+    const ps = porGrupo[el.getAttribute('data-grupo')] || [];
+    ps.forEach(p => {
       const a = document.createElement('a');
-      a.href = p.repo; a.textContent = 'Código'; a.className = 'codigo';
+      a.href = p.repo; a.className = 'codigo';
+      a.textContent = ps.length > 1 ? `Código (${p.repo.replace(/\/+$/, '').split('/').pop()})` : 'Código';
       el.appendChild(document.createTextNode(' · '));
       el.appendChild(a);
-    }
+    });
   });
 }).catch(() => {});
 </script>
